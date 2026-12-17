@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: ["master"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Репозиторийді жүктеу
+        uses: actions/checkout@v3
+
+      - name: Build қадамы
+        run: |
+          mkdir -p dist
+          cp *.html style.css dist/
+          cp -r assets dist/
+          echo "Жоба сәтті жиналды"
+
+      - name: Тест қадамы
+        run: |
+          python3 tools/check.py dist
+          echo "Тесттер сәтті өтті"
