@@ -15,13 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Репозиторийді жүктеу
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Build қадамы
         run: |
           mkdir -p dist
           cp *.html style.css dist/
-          cp -r assets dist/
+          cp team.js dist/
+          cp -r lab-6 lab-7 lab-8 lab-9 lab-10 team dist/
           echo "Жоба сәтті жиналды"
 
       - name: Тест қадамы

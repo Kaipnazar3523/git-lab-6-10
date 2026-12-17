@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>№9 · CI/CD Pipeline · Qaharman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div>
+    <a class="logo" href="../index.html"><span>✦</span> QAHARMAN</a>
+    <a href="https://github.com/Kaipnazar3523/git-lab-6-10">GitHub ↗</a>
+  </div></header>
+  <main>
+    <div class="lead">
+      <span class="label">№9 зертханалық жұмыс</span>
+      <h1>CI/CD Pipeline</h1>
+      <p>Код жіберілгенде GitHub сайтты жинап, оның HTML беттері мен ішкі сілтемелерін тексереді.</p>
+    </div>
+    <div class="actions"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/actions/workflows/ci-cd.yml" class="btn">Барлық іске қосылу ↗</a><a href="https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975">№9 нәтижесі ↗</a><a href="ci-cd.jpeg">Түпнұсқа скриншот</a></div>
+    <h2 class="section">№9 нәтижесі · 11 секунд</h2>
+    <div class="pair">
+      <section class="panel"><div class="pair"><h3>01 · build</h3><span class="check">✓ 3 с</span></div>
+        <p>Сайттың көшірмесін <code>dist</code> папкасына жинап, тексеру скриптін іске қосты.</p>
+        <a href="https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975/job/154072065693">Build журналы ↗</a></section>
+      <section class="panel"><div class="pair"><h3>02 · deploy</h3><span class="check">✓ 4 с</span></div>
+        <p>Тесттен кейін орналастыру қадамы орындалды. Бұл оқу симуляциясы, сыртқы серверге файл жіберілмейді.</p>
+        <a href="https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975/job/154072106199">Deploy журналы ↗</a></section>
+    </div>
+    <p class="muted">Жалпы уақытқа екі қадамның арасындағы күту кіреді. Скриншот №9 тапсырмасы орындалған кезде алынды. Кейін checkout қадамы мен жиналатын папкалар тізімі жаңартылды.</p>
+    <details><summary>Жаңартылған ci-cd.yml файлы</summary><pre><code>name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [&quot;master&quot;]
+    tags: [&quot;v*&quot;]
+  pull_request:
+    branches: [&quot;master&quot;]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Репозиторийді жүктеу
+        uses: actions/checkout@v6
+
+      - name: Build қадамы
+        run: |
+          mkdir -p dist
+          cp *.html style.css dist/
+          cp team.js dist/
+          cp -r lab-6 lab-7 lab-8 lab-9 lab-10 team dist/
+          echo &quot;Жоба сәтті жиналды&quot;
+
+      - name: Тест қадамы
+        run: |
+          python3 tools/check.py dist
+          echo &quot;Тесттер сәтті өтті&quot;
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Орналастыру (оқу симуляциясы)
+        run: echo &quot;Қосымша production ортасына орналастырылды (симуляция)&quot;</code></pre></details>
+    <details open><summary>Build және Deploy скриншоты</summary><img class="evidence" src="ci-cd.jpeg" alt="GitHub Actions-та build және deploy сәтті аяқталды"></details>
+  </main>
+  <footer><a href="../index.html">← Барлық жұмыстар</a> <a href="../lab-10/index.html">№10 · Нұсқалар мен релиз →</a></footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Комикс кейіпкерлері | Qaharman</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="filter.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="Негізгі мәзір">
+      <a class="brand" href="index.html" aria-label="Qaharman — басты бет">
+        <svg viewBox="0 0 38 44" aria-hidden="true">
+          <path fill="#fff9ea" stroke="#171824" stroke-width="3" d="M2 4h34v21L19 41 2 25Z"/>
+          <path fill="#e83832" stroke="#171824" stroke-width="2" d="M21 1h10L20 16h9L12 37l4-15H8Z"/>
+        </svg>
+        QAHARMAN
+      </a>
+      <a class="git" href="https://github.com/Kaipnazar3523/git-lab-6-10">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">№7 · Топтың таңдауы</p>
+      <h1>Комикс <em>кейіпкерлері</em></h1>
+    </div>
+    <div class="filters" role="group" aria-label="Комикс әлемін таңдау" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Барлығы</button>
+      <button type="button" data-filter="Marvel" aria-pressed="false">Marvel</button>
+      <button type="button" data-filter="DC" aria-pressed="false">DC</button>
+    </div>
+    <div class="grid" id="gallery">
+      <a class="cover" data-world="DC" href="sanzhar-favorite-hero.html">
+        <span class="num">№ 01</span>
+        <img src="assets/batman.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Санжар · DC</small><b>Бэтмен</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a class="cover" data-world="Marvel" href="bagdat-favorite-hero.html">
+        <span class="num">№ 02</span>
+        <img src="assets/spider-man.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Бағдат · Marvel</small><b>Өрмекші адам</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a class="cover" data-world="Marvel" href="nurzhan-favorite-hero.html">
+        <span class="num">№ 03</span>
+        <img src="assets/iron-man.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Нұржан · Marvel</small><b>Темір адам</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
+    <section class="team" aria-labelledby="team-title">
+      <h2 id="team-title">Топ құрамы</h2>
+      <div class="grid">
+        <div class="member">
+          <span><b>Нұржан</b><small>Диктатор</small></span>
+          <a href="https://github.com/Kaipnazar3523" aria-label="Нұржанның GitHub профилі">Kaipnazar3523 ↗</a>
+        </div>
+        <div class="member">
+          <span><b>Санжар</b><small>Қатысушы</small></span>
+          <a href="https://github.com/madarasancobekov-maker" aria-label="Санжардың GitHub профилі">madarasancobekov-maker ↗</a>
+        </div>
+        <div class="member">
+          <span><b>Бағдат</b><small>Қатысушы</small></span>
+          <a href="https://github.com/bakdat6309" aria-label="Бағдаттың GitHub профилі">bakdat6309 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="../index.html">← Барлық жұмыстар</a>
+      <a href="../lab-8/index.html">№8 · Kanban →</a>
+    </div>
+  </footer>
+</body>
+</html>
