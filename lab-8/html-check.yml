@@ -1,0 +1,16 @@
+name: HTML Check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: HTML validation
+        run: |
+          python3 tools/check.py
+          echo "HTML файлдары тексерілді"

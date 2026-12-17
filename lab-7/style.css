@@ -167,7 +167,7 @@ footer a { text-decoration: underline; text-underline-offset: 4px; }
 .filters button[aria-pressed="true"] { color: var(--yellow); background: var(--ink); }
 .filters button:hover { box-shadow: 0 3px var(--red); }
 #gallery { display: flex; flex-wrap: wrap; justify-content: center; }
-#gallery .cover { width: calc((100% - 2 * clamp(18px, 2.4vw, 32px)) / 3); }
+#gallery .cover { width: calc((100% - 2 * clamp(18px, 2.4vw, 32px)) / 3 - .1px); }
 .fact { margin: 22px 0; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px var(--ink); }
 .fact summary { font-weight: 750; cursor: pointer; }
 .fact[open] { background: var(--yellow); }
