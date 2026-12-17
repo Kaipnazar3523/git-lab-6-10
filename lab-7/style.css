@@ -150,3 +150,27 @@ footer a { text-decoration: underline; text-underline-offset: 4px; }
   .team .grid { gap: 0; }
   .team { margin-top: 44px; }
 }
+
+/* №7. Кейіпкерлерді іріктеу және қосымша мәлімет */
+[hidden] { display: none !important; }
+.intro { padding: clamp(30px, 4vw, 48px) 0 26px; }
+.filters { display: flex; justify-content: center; gap: 12px; margin: 5px auto 30px; }
+.filters button {
+  background: #fffcf4;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 8px 18px;
+  font: 750 15px/1.25 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  border-radius: 30px;
+}
+.filters button[aria-pressed="true"] { color: var(--yellow); background: var(--ink); }
+.filters button:hover { box-shadow: 0 3px var(--red); }
+#gallery { display: flex; flex-wrap: wrap; justify-content: center; }
+#gallery .cover { width: calc((100% - 2 * clamp(18px, 2.4vw, 32px)) / 3); }
+.fact { margin: 22px 0; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px var(--ink); }
+.fact summary { font-weight: 750; cursor: pointer; }
+.fact[open] { background: var(--yellow); }
+.fact p { margin-top: 12px; }
+@media (max-width: 760px) { #gallery .cover { width: 100%; } }
+@media (max-width: 385px) { .filters button { padding: 8px 12px; } .filters { gap: 6px; } }
