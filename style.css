@@ -135,3 +135,18 @@ footer a { text-decoration: underline; text-underline-offset: 4px; }
   .cover { transition: none; }
   .cover:hover, .cover:focus-visible { transform: none; }
 }
+
+/* Топ мүшелері */
+.team { margin-top: 64px; }
+.team h2 { font-size: 1.8rem; margin: 0 0 20px; letter-spacing: -.045em; }
+.member { padding: 14px 0; border-top: 2px solid; }
+.member small { display: block; color: #50505d; }
+.member a { font-size: .875rem; overflow-wrap: anywhere; text-align: right; }
+@media (min-width: 761px) and (max-width: 1090px) {
+  .member { flex-direction: column; align-items: start; }
+  .member a { text-align: left; }
+}
+@media (max-width: 760px) {
+  .team .grid { gap: 0; }
+  .team { margin-top: 44px; }
+}
