@@ -47,16 +47,15 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def check(root):
-    labs = [f"lab-{i}" for i in range(6, 11)]
-    required = ["index.html", "team/index.html", "team.js", "lab-7/filter.js"]
-    required += [f"{folder}/index.html" for folder in labs]
-    for name in required:
-        require((root / name).is_file(), f"Файл жоқ: {name}")
 
-    files = [root / "index.html"]
-    for folder in [*labs, "team"]:
-        files.extend(sorted((root / folder).rglob("*.html")))
+HEROES = {"sanzhar-favorite-hero.html", "bagdat-favorite-hero.html",
+          "nurzhan-favorite-hero.html"}
+ASSETS = {"style.css", "filter.js", "assets/batman.svg",
+          "assets/spider-man.svg", "assets/iron-man.svg"}
+SITE = {"index.html"} | HEROES | ASSETS
+
+
+def parse_pages(root, files):
     pages = {}
     for path in files:
         name = path.relative_to(root).as_posix()
@@ -82,27 +81,58 @@ def check(root):
                 require(url.fragment in page.ids, f"{name}: #{url.fragment} жоқ")
         print(f"OK  {name}")
 
-    for folder in labs:
-        link = f"{folder}/index.html"
-        require(link in pages["index.html"].urls, f"Басты бетте {link} жоқ")
-    for folder in ["lab-6", "lab-7"]:
-        for key in ["nurzhan", "sanzhar", "bagdat"]:
-            if folder == "lab-6" and key == "bagdat":
-                key = "spider-man"
-            hero = f"{key}-favorite-hero.html"
-            require(hero in pages[folder + "/index.html"].urls, f"Сілтеме жоқ: {hero}")
-            if folder == "lab-7":
-                require("index.html" in pages[folder + "/" + hero].urls, hero)
-    for login in ["Kaipnazar3523", "madarasancobekov-maker", "bakdat6309"]:
-        require(f"https://github.com/{login}" in pages["index.html"].urls, login)
-    for folder, flow in [("lab-8", "html-check.yml"), ("lab-9", "ci-cd.yml")]:
-        actual = root / ".github" / "workflows" / flow
-        if actual.exists():
+    return pages
+
+
+def check(root, built=False):
+    if built:
+        contents = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+        require(contents == SITE, f"Сайт файлдарын тексеріңіз: {contents ^ SITE}")
+        gallery = root
+    else:
+        gallery = root / "lab-7"
+        for i in range(6, 11):
+            require((root / f"lab-{i}/README.md").is_file(), f"№{i} сипаттамасы жоқ")
+        for folder, flow in [("lab-8", "html-check.yml"), ("lab-9", "ci-cd.yml")]:
+            actual = root / ".github" / "workflows" / flow
             require(actual.read_bytes() == (root / folder / flow).read_bytes(),
                     f"{flow} көшірмесін жаңартыңыз")
+        require((root / "CHANGELOG.md").read_bytes() ==
+                (root / "lab-10/CHANGELOG.md").read_bytes(), "CHANGELOG.md көшірмесін жаңартыңыз")
+        for i in (8, 9, 10):
+            require(not list((root / f"lab-{i}").glob("*.html")),
+                    f"№{i} жұмысын Markdown түрінде сақтаңыз")
+
+    for name in SITE:
+        require((gallery / name).is_file(), f"Файл жоқ: {name}")
+    files = sorted(gallery.glob("*.html"))
+    require({p.name for p in files} == HEROES | {"index.html"}, "Галерея беттерін тексеріңіз")
+    if not built:
+        files += [root / "index.html", *sorted((root / "lab-6").glob("*.html")),
+                  *sorted((root / "team").glob("*.html"))]
+    pages = parse_pages(root, files)
+    prefix = "" if built else "lab-7/"
+    for name in HEROES | {"index.html"}:
+        links = pages[prefix + name].urls
+        require(links <= SITE, f"{name}: галереядан тыс сілтеме — {links - SITE}")
+        require("index.html" in links, f"{name}: басты бетке сілтеме жоқ")
+    require(HEROES | ASSETS <= pages[prefix + "index.html"].urls,
+            "Мұқаба, сурет немесе сүзгі файлы жетіспейді")
+    if not built:
+        top = (root / "index.html").read_text(encoding="utf-8")
+        source = (gallery / "index.html").read_text(encoding="utf-8")
+        require(top.replace('href="lab-7/', 'href="').replace('src="lab-7/', 'src="') == source,
+                "Негізгі index.html және lab-7/index.html беттерін сәйкестендіріңіз")
+        allowed = {"index.html"} | {"lab-7/" + name for name in SITE}
+        require(pages["index.html"].urls <= allowed, "Басты беттен тыс сілтеме бар")
+        lab6 = {"nurzhan-favorite-hero.html", "sanzhar-favorite-hero.html",
+                "spider-man-favorite-hero.html"}
+        require(lab6 <= pages["lab-6/index.html"].urls, "№6 сілтемелерін тексеріңіз")
     print(f"{len(pages)} HTML бет тексерілді.")
 
 
 if __name__ == "__main__":
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[1]
-    check(folder.resolve())
+    if len(sys.argv) > 1:
+        check(Path(sys.argv[1]).resolve(), built=True)
+    else:
+        check(Path(__file__).resolve().parents[1])

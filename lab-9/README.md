@@ -1,7 +1,17 @@
 # №9 · CI/CD Pipeline
 
-[index.html](index.html) файлын браузермен ашыңыз.
+[Барлық орындалулар](https://github.com/Kaipnazar3523/git-lab-6-10/actions/workflows/ci-cd.yml) · [№9 жұмыстың нәтижесі](https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975) · [Workflow](../.github/workflows/ci-cd.yml)
 
-[CI/CD нәтижесі](https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975) мен түпнұсқа скриншот бар. Орналастыру қадамы оқу мақсатында орындалады.
+| Кезең | Міндет |
+| --- | --- |
+| [build](https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975/job/154072065693) | Галереяны, үш кейіпкерді, стильді, JavaScript пен SVG суреттерді `dist` папкасына жинайды |
+| test | `python3 tools/check.py dist` арқылы төрт HTML бетін, сілтемелерін және сайтқа кіретін файлдар тізімін тексереді |
+| [deploy](https://github.com/Kaipnazar3523/git-lab-6-10/actions/runs/49984131975/job/154072106199) | Build сәтті өткеннен кейін орналастыруды имитациялайды |
 
-Осы папкадағы YAML файлы — оқуға арналған көшірме. GitHub-тағы жұмыс нұсқасы репозиторий түбіндегі `.github/workflows` ішінде. Өзгеріс енгізгенде екі көшірмені бірдей сақтаңыз.
+Workflow `master` тармағына push немесе Pull Request жасалғанда және `v*` тегтері жіберілгенде орындалады. [ci-cd.yml](ci-cd.yml) — осы папкадағы көшірмесі.
+
+## Орындалу дәлелі
+
+Төменде №9 жұмысты алғаш тапсырған кездегі 11 секундтық орындалу көрсетілген. Кейін checkout жаңартылып, сайтқа жиналатын файлдар комикс галереясымен шектелді.
+
+![GitHub Actions · build және deploy сәтті орындалды](ci-cd.jpeg)
