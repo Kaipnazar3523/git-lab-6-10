@@ -1,0 +1,164 @@
+/* Ортақ түстер мен бет өлшемдері */
+:root {
+  --ink: #171824;
+  --paper: #fff9ea;
+  --yellow: #ffdb43;
+  --red: #e83832;
+  --line: 3px solid var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 17px/1.55 "Segoe UI", Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 4px solid #204dcd; outline-offset: 6px; }
+.wrap { width: min(1140px, 90%); margin-inline: auto; }
+.top { border-bottom: var(--line); background: var(--yellow); }
+.top nav, .caption, .paging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+}
+.top nav { min-height: 72px; }
+main { padding-bottom: 56px; }
+.heroes { display: flex; gap: clamp(16px, 3vw, 38px); font-weight: 750; }
+.heroes a { padding-block: 6px; }
+.heroes a:hover, .heroes [aria-current] { text-decoration: underline 3px; text-underline-offset: 6px; }
+@media (max-width: 625px) {
+  .top nav { flex-direction: column; justify-content: center; padding: 10px 0 12px; gap: 2px; }
+  .heroes { font-size: clamp(.8rem, 3.7vw, 1rem); justify-content: center; flex-wrap: wrap; gap: 0 4vw; }
+}
+.brand, h1, h2, .num, .caption b {
+  font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
+  font-weight: 900;
+  line-height: 1.06;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.4rem;
+  font-style: italic;
+  letter-spacing: -.055em;
+}
+.brand svg { width: 36px; height: 40px; }
+.back, .paging a { font-weight: 700; }
+.back:hover, .paging a:hover { text-decoration: underline 2px; }
+.intro { text-align: center; padding: clamp(30px, 4vw, 48px) 0 26px; }
+.kicker {
+  display: inline-block;
+  margin: 0;
+  font: 800 .8rem/1.3 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.intro .kicker::before, .intro .kicker::after { content: "✦"; margin-inline: 12px; color: var(--red); }
+h1 { margin: 8px 0 0; font-size: clamp(2.5rem, 6vw, 5.6rem); letter-spacing: -.057em; }
+.intro h1 { font-style: italic; }
+.intro em { position: relative; white-space: nowrap; }
+.intro em::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 78% -1% 0;
+  background: var(--yellow);
+  transform: rotate(-2deg) skew(-15deg);
+}
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 32px); }
+.cover, .poster {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border: var(--line);
+  background: white;
+  box-shadow: 6px 6px var(--ink);
+}
+.cover { transition: transform .18s, box-shadow .18s; }
+.cover:hover, .cover:focus-visible { transform: translate(-2px, -5px); box-shadow: 9px 11px var(--ink); }
+.cover img, .poster img { display: block; width: 100%; height: auto; }
+.num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border: 2px solid;
+  background: var(--paper);
+  padding: 6px 10px;
+  font-size: .8rem;
+  transform: rotate(-4deg);
+}
+.caption { padding: 18px 5% 21px; border-top: var(--line); }
+.caption b { display: block; font-size: clamp(1.3rem, 2.32vw, 1.98rem); letter-spacing: -.05em; }
+.caption small { display: block; margin-bottom: 5px; font-weight: 650; color: #50505d; }
+.arrow {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-content: center;
+  background: var(--yellow);
+  border: 2px solid;
+  border-radius: 50%;
+  font: bold 1.6rem/1 Arial, sans-serif;
+}
+.cover:hover .arrow { background: var(--ink); color: white; border-color: var(--ink); }
+/* Жеке кейіпкер беті */
+.back { display: inline-block; margin: 32px 0; }
+.story { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.1fr); gap: 6%; align-items: start; }
+.poster { margin: 0; transform: rotate(-1.2deg); }
+.poster figcaption { border-top: var(--line); background: var(--yellow); padding: 11px 5%; font-weight: 750; }
+.story h1 { font-size: clamp(2.45rem, 4.75vw, 4.35rem); }
+.story h2 { margin: 25px 0 8px; font-size: 1.28rem; letter-spacing: -.025em; }
+.story p { margin: 0; max-width: 58ch; }
+.identity { margin-top: 13px !important; color: #555566; font-weight: 650; }
+.paging { margin-top: 52px; padding-top: 18px; border-top: 2px dashed; }
+.paging a:last-child { text-align: right; }
+@media (max-width: 900px) {
+  .arrow { width: 31px; height: 31px; font-size: 1.2rem; }
+  .caption { padding: 14px 4%; gap: 4px; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(92%, 510px); }
+  .grid, .story { grid-template-columns: 1fr; gap: 30px; }
+  .top nav { min-height: 60px; }
+  .brand { font-size: 1.14rem; }
+  .brand svg { width: 28px; }
+  .intro { padding: 32px 0; }
+  .intro h1 { font-size: clamp(2rem, 10.4vw, 3.7rem); }
+  .caption { padding: 16px 5%; }
+  .caption b { font-size: 1.7rem; }
+  .arrow { width: 40px; height: 40px; }
+  .poster { transform: none; }
+  .back { margin: 23px 0; }
+  .paging { font-size: .85rem; margin-top: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: none; }
+  .cover:hover, .cover:focus-visible { transform: none; }
+}
+
+/* Кейіпкерлерді іріктеу және қосымша мәлімет */
+[hidden] { display: none !important; }
+.filters { display: flex; justify-content: center; gap: 12px; margin: 5px auto 30px; }
+.filters button {
+  background: #fffcf4;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 8px 18px;
+  font: 750 15px/1.25 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  border-radius: 30px;
+}
+.filters button[aria-pressed="true"] { color: var(--yellow); background: var(--ink); }
+.filters button:hover { box-shadow: 0 3px var(--red); }
+#gallery { display: flex; flex-wrap: wrap; justify-content: center; }
+#gallery .cover { width: calc((100% - 2 * clamp(18px, 2.4vw, 32px)) / 3 - .1px); }
+.fact { margin: 22px 0; padding: 14px 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px var(--ink); }
+.fact summary { font-weight: 750; cursor: pointer; }
+.fact[open] { background: var(--yellow); }
+.fact p { margin-top: 12px; }
+@media (max-width: 760px) { #gallery .cover { width: 100%; } }
+@media (max-width: 385px) { .filters button { padding: 8px 12px; } .filters { gap: 6px; } }
