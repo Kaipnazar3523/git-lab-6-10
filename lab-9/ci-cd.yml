@@ -19,10 +19,9 @@ jobs:
 
       - name: Build қадамы
         run: |
-          mkdir -p dist
-          cp *.html style.css dist/
-          cp team.js dist/
-          cp -r lab-6 lab-7 lab-8 lab-9 lab-10 team dist/
+          mkdir -p dist/assets
+          cp lab-7/index.html lab-7/*-favorite-hero.html lab-7/style.css lab-7/filter.js dist/
+          cp lab-7/assets/*.svg dist/assets/
           echo "Жоба сәтті жиналды"
 
       - name: Тест қадамы

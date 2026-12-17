@@ -3,85 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Зертханалық жұмыстар · Qaharman</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="team.js" defer></script>
+  <title>Комикс кейіпкерлері | Qaharman</title>
+  <link rel="stylesheet" href="lab-7/style.css">
+  <script src="lab-7/filter.js" defer></script>
 </head>
 <body>
-  <header class="top"><div>
-    <a class="logo" href="index.html"><span>✦</span> QAHARMAN</a>
-    <a href="https://github.com/Kaipnazar3523/git-lab-6-10">GitHub ↗</a>
-  </div></header>
-  <main>
-    <div class="lead">
-      <span class="label">Git және GitHub · №6–10</span>
-      <h1>Зертханалық жұмыстар</h1>
-      <p>Жеке HTML беттерінен GitHub-та жарияланған релизге дейінгі бес кезең.</p>
-    </div>
-    <nav aria-label="Зертханалық жұмыстар" class="labs">
-      <a href="lab-6/index.html" class="lab" style="--bg:#fff">
-        <span class="pair"><strong>06</strong> ↗</span><b>Топпен жұмыс</b>
+  <header class="top">
+    <nav class="wrap" aria-label="Негізгі мәзір">
+      <a class="brand" href="index.html" aria-label="Qaharman — басты бет">
+        <svg viewBox="0 0 38 44" aria-hidden="true">
+          <path fill="#fff9ea" stroke="#171824" stroke-width="3" d="M2 4h34v21L19 41 2 25Z"/>
+          <path fill="#e83832" stroke="#171824" stroke-width="2" d="M21 1h10L20 16h9L12 37l4-15H8Z"/>
+        </svg>
+        QAHARMAN
       </a>
-      <a href="lab-7/index.html" class="lab" style="--bg:#ffd447">
-        <span class="pair"><strong>07</strong> ↗</span><b>Комикс галереясы</b>
-      </a>
-      <a href="lab-8/index.html" class="lab" style="--bg:#9de3cc">
-        <span class="pair"><strong>08</strong> ↗</span><b>Issues және Kanban</b>
-      </a>
-      <a href="lab-9/index.html" class="lab" style="--bg:#abcaff">
-        <span class="pair"><strong>09</strong> ↗</span><b>CI/CD Pipeline</b>
-      </a>
-      <a href="lab-10/index.html" class="lab" style="--bg:#ffb1a1">
-        <span class="pair"><strong>10</strong> ↗</span><b>Нұсқалар мен релиз</b>
-      </a>
+      <div class="heroes">
+        <a href="lab-7/sanzhar-favorite-hero.html">Бэтмен</a>
+        <a href="lab-7/bagdat-favorite-hero.html">Өрмекші адам</a>
+        <a href="lab-7/nurzhan-favorite-hero.html">Темір адам</a>
+      </div>
     </nav>
-    <div class="pair section">
-      <h2>Топ мүшелерінің үлесі</h2>
-      <button id="refresh" type="button" hidden>GitHub-тан тексеру ↻</button>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">Топтың таңдауы</p>
+      <h1>Комикс <em>кейіпкерлері</em></h1>
     </div>
-    <div class="grid">
-      <article class="panel member" data-login="Kaipnazar3523">
-        <div class="by">
-          <img src="lab-7/assets/iron-man.svg" alt="">
-          <div><small>Диктатор</small><h3>Нұржан</h3><a href="https://github.com/Kaipnazar3523">Kaipnazar3523</a></div>
-        </div>
-        <p class="work rule"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/issues/11">Тапсырма #11</a> · Бес жұмысқа ортақ мәзір, галереядағы сүзгі, тексеру және релиз.</p>
-        <p><a href="lab-7/nurzhan-favorite-hero.html">Темір адам</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/blob/master/lab-7/filter.js">Код ↗</a></p>
-        <div class="record">
-          <b>Авторлық дерек</b>
-          <div class="history"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/commit/1cad791a7a0533e4a367263269f703f182525e57">1cad791 · Галерея мен сүзгі</a></div>
-        </div>
-        <small><a href="https://github.com/Kaipnazar3523/git-lab-6-10/commits/master/?author=Kaipnazar3523">Коммиттер</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/pulls?q=is%3Apr+author%3AKaipnazar3523">Pull Request</a></small>
-      </article>
-      <article class="panel member" data-login="madarasancobekov-maker">
-        <div class="by">
-          <img src="lab-7/assets/batman.svg" alt="">
-          <div><small>Қатысушы</small><h3>Санжар</h3><a href="https://github.com/madarasancobekov-maker">madarasancobekov-maker</a></div>
-        </div>
-        <p class="work rule"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/issues/12">Тапсырма #12</a> · Бэтменнің құралдарын сипаттап, кейіпкер бетіне жаңа бөлім қосу.</p>
-        <p><a href="lab-7/sanzhar-favorite-hero.html">Бэтмен</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/blob/master/lab-7/sanzhar-favorite-hero.html">Код ↗</a></p>
-        <div class="record">
-          <b>Авторлық дерек</b>
-          <div class="history">Санжарға бет үлгісі бөлінді. Жеке коммиті әзірге расталмады.</div>
-        </div>
-        <small><a href="https://github.com/Kaipnazar3523/git-lab-6-10/commits/master/?author=madarasancobekov-maker">Коммиттер</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/pulls?q=is%3Apr+author%3Amadarasancobekov-maker">Pull Request</a></small>
-      </article>
-      <article class="panel member" data-login="bakdat6309">
-        <div class="by">
-          <img src="lab-7/assets/spider-man.svg" alt="">
-          <div><small>Қатысушы</small><h3>Бағдат</h3><a href="https://github.com/bakdat6309">bakdat6309</a></div>
-        </div>
-        <p class="work rule"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/issues/13">Тапсырма #13</a> · Өрмекші адам туралы №6 беті және №7-де оның қабілетін түсіндіру.</p>
-        <p><a href="lab-6/spider-man-favorite-hero.html">Өрмекші адам</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/blob/master/lab-6/spider-man-favorite-hero.html">Код ↗</a></p>
-        <div class="record">
-          <b>Авторлық дерек</b>
-          <div class="history"><a href="https://github.com/Kaipnazar3523/git-lab-6-10/commit/32abda7ce0e5c35cc9a91802aa760ce251ef0f4b">32abda7 · Өрмекші адам</a><a href="https://github.com/bakdat6309/git-lab-6/commit/938dfeccf5bc4952b31f0ea57c00261e1c948ae6">Бастапқы коммит ↗</a></div>
-        </div>
-        <small><a href="https://github.com/Kaipnazar3523/git-lab-6-10/commits/master/?author=bakdat6309">Коммиттер</a> · <a href="https://github.com/Kaipnazar3523/git-lab-6-10/pulls?q=is%3Apr+author%3Abakdat6309">Pull Request</a></small>
-      </article>
+    <div class="filters" role="group" aria-label="Комикс әлемін таңдау" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Барлығы</button>
+      <button type="button" data-filter="Marvel" aria-pressed="false">Marvel</button>
+      <button type="button" data-filter="DC" aria-pressed="false">DC</button>
     </div>
-    <p class="muted" id="info" aria-live="polite">Тапсырма кімге бөлінгені мен Git тарихындағы автор дерегі бөлек көрсетілген. Соңғы өзгерістерді тексеру үшін интернет керек.</p>
+    <div class="grid" id="gallery">
+      <a class="cover" data-world="DC" href="lab-7/sanzhar-favorite-hero.html">
+        <span class="num">№ 01</span>
+        <img src="lab-7/assets/batman.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Санжар · DC</small><b>Бэтмен</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a class="cover" data-world="Marvel" href="lab-7/bagdat-favorite-hero.html">
+        <span class="num">№ 02</span>
+        <img src="lab-7/assets/spider-man.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Бағдат · Marvel</small><b>Өрмекші адам</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a class="cover" data-world="Marvel" href="lab-7/nurzhan-favorite-hero.html">
+        <span class="num">№ 03</span>
+        <img src="lab-7/assets/iron-man.svg" width="400" height="320" alt="">
+        <div class="caption">
+          <div><small>Нұржан · Marvel</small><b>Темір адам</b></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
   </main>
-  <footer><a href="https://github.com/Kaipnazar3523/git-lab-6-10/graphs/contributors">GitHub Contributors ↗</a> <a href="team/index.html">Қатысушыға арналған нұсқаулық →</a></footer>
 </body>
 </html>
